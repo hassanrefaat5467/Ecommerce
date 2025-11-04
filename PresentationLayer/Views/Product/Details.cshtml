@@ -1,0 +1,47 @@
+﻿@model IEnumerable<BusinessLayer.DTOs.ProductDto>
+@{
+    ViewData["Title"] = "All Product Details";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">All Products (Admin View)</h2>
+
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-info">@ViewBag.Message</div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                var imgSrc = product.Photo ?? product.Image ?? "/images/placeholder.png";
+
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-0 rounded-3">
+                        <img src="@imgSrc" class="card-img-top" alt="@product.Name"
+                             style="height:250px; object-fit:cover;">
+
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p>@product.Description</p>
+                            <p class="text-success fw-bold">@product.Price.ToString("C")</p>
+                            <p>
+                                <strong>Category:</strong>
+                                @product.CategoryName
+                            </p>
+
+                            <div class="d-flex justify-content-between">
+                                <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+
+                                <form asp-action="Delete" asp-route-id="@product.Id" method="post" onsubmit="return confirm('Are you sure?');">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,92 @@
+﻿@model EcommerceManagement.BLL.DTOs.OrderDto
+
+@{
+    ViewData["Title"] = "Order Details";
+}
+
+<div class="container mt-5">
+    <!-- ✅ Success or Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong>Success!</strong> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>Error!</strong> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- ✅ Order Summary Card -->
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-receipt"></i> Order #@Model.Id</h4>
+            <span>@Model.OrderDate.ToString("MMMM dd, yyyy")</span>
+        </div>
+        <div class="card-body">
+            <h5 class="mb-3">🧾 Order Summary</h5>
+
+            <dl class="row">
+                <dt class="col-sm-3">User</dt>
+                <dd class="col-sm-9">@(!string.IsNullOrEmpty(Model.UserId) ? Model.UserId : "Guest User")</dd>
+
+                <dt class="col-sm-3">Total Price</dt>
+                <dd class="col-sm-9 text-success fw-bold">@Model.TotalPrice.ToString("C")</dd>
+            </dl>
+
+            <hr />
+
+            <!-- ✅ Product List -->
+            <h5 class="mt-4">🛍️ Products</h5>
+            @if (Model.Products != null && Model.Products.Any())
+            {
+                <ul class="list-group list-group-flush mt-3">
+                    @foreach (var item in Model.Products)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>@item.Product?.Name ?? "Deleted Product"</strong>
+                                <br />
+                                <small class="text-muted">Qty: @item.Quantity</small>
+                            </div>
+                            <span class="text-success fw-bold">@item.Product?.Price.ToString("C")</span>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <div class="alert alert-secondary mt-3">
+                    <i class="bi bi-info-circle"></i> No products found for this order.
+                </div>
+            }
+        </div>
+        <div class="card-footer text-end">
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Back to Product
+            </a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // ✅ Auto-dismiss alerts after 4 seconds
+        document.addEventListener('DOMContentLoaded', function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                setTimeout(function() {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }, 4000);
+            });
+        });
+    </script>
+}
