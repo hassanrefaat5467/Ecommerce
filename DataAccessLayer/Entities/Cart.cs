@@ -1,9 +1,4 @@
-﻿using DataAccessLayer.Entities;
-using EcommerceManagement.DAL.Entities;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-
-namespace ECommerce.DAL.Entities
+﻿namespace ECommerce.DAL.Entities
 {
     public class Cart
     {

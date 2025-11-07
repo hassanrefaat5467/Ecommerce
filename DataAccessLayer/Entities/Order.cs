@@ -13,7 +13,7 @@ namespace EcommerceManagement.DAL.Entities
 
         // 🔗 FK to ApplicationUser (user who made the order)
         public string? UserId { get; set; }
-        public ApplicationUser ? User { get; set; }
+        public ApplicationUser? User { get; set; }
 
         // 🔗 One-to-one with Payment (optional)
         public int? PaymentId { get; set; }

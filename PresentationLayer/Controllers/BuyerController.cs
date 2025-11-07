@@ -13,7 +13,7 @@ namespace PresentationLayer.Controllers
         private readonly IOrderService _orderService;
 
         public BuyerController(
-            IProductService productService, 
+            IProductService productService,
             ICategoryService categoryService,
             IOrderService orderService)
         {
@@ -29,23 +29,23 @@ namespace PresentationLayer.Controllers
             try
             {
                 var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                
+
                 // Get all products
                 var allProducts = await _productService.GetAllAsync();
-                
+
                 // ? NEW: Filter products created by this buyer
                 var myProducts = allProducts.Where(p => p.CreatedByUserId == currentUserId).ToList();
-                
+
                 // Get all categories
                 var allCategories = await _categoryService.GetAllAsync();
-                
+
                 // Get all orders
                 var allOrders = await _orderService.GetAllAsync();
 
                 // ? NEW: Calculate revenue only from buyer's products
                 decimal myProductRevenue = 0;
                 int myProductOrderCount = 0;
-                
+
                 foreach (var order in allOrders.Where(o => o.Status == "Paid"))
                 {
                     if (order.Products != null)
@@ -67,7 +67,7 @@ namespace PresentationLayer.Controllers
                 ViewBag.MyTotalProducts = myProducts.Count;
                 ViewBag.MyProductRevenue = myProductRevenue;
                 ViewBag.MyProductOrders = myProductOrderCount;
-                
+
                 // General statistics
                 ViewBag.TotalProducts = allProducts.Count();
                 ViewBag.TotalCategories = allCategories.Count();

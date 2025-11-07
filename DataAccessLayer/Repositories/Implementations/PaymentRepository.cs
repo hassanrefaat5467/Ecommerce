@@ -1,13 +1,7 @@
 ﻿using DataAccessLayer.Context;
 using DataAccessLayer.Repositories.Interfaces;
-using ECommerce.DAL.Entities;
 using EcommerceManagement.DAL.Entities;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer.Repositories.Implementations
 {
@@ -37,9 +31,9 @@ namespace DataAccessLayer.Repositories.Implementations
             {
                 currentPayment.Id = Payment.Id;
                 currentPayment.PaymentDate = DateTime.Now;
-                currentPayment.PaymentStatus= Payment.PaymentStatus; 
+                currentPayment.PaymentStatus = Payment.PaymentStatus;
                 currentPayment.Amount = Payment.Amount;
-                currentPayment.PaymentMethod= Payment.PaymentMethod;
+                currentPayment.PaymentMethod = Payment.PaymentMethod;
 
             }
             _context.Payments.Add(Payment);

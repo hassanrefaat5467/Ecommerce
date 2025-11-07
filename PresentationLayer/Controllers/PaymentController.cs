@@ -1,10 +1,8 @@
 ﻿using BusinessLayer.Interfaces;
-using EcommerceManagement.BLL.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using PresentationLayer.Views.Shared;
 using Stripe.Checkout;
-using System.Security.Claims;
 
 namespace PresentationLayer.Controllers
 {
@@ -37,7 +35,7 @@ namespace PresentationLayer.Controllers
                     {
                         PriceData = new SessionLineItemPriceDataOptions
                         {
-                            UnitAmountDecimal = totalPrice * 100, 
+                            UnitAmountDecimal = totalPrice * 100,
                             Currency = "usd",
                             ProductData = new SessionLineItemPriceDataProductDataOptions
                             {
@@ -58,7 +56,7 @@ namespace PresentationLayer.Controllers
             Response.Headers.Add("Location", session.Url);
             return new StatusCodeResult(303);
         }
-        
+
         // ✅ Changed from [HttpPost] to [HttpGet] since Stripe redirects with GET request
         [HttpGet]
         public async Task<IActionResult> Success(int orderId)

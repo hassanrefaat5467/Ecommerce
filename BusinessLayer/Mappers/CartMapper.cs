@@ -1,7 +1,5 @@
-﻿using DataAccessLayer.Entities;
-using ECommerce.DAL.Entities;
+﻿using ECommerce.DAL.Entities;
 using EcommerceManagement.BLL.DTOs;
-using System.Linq;
 
 namespace EcommerceManagement.BLL.Mappers
 {

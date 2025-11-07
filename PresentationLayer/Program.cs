@@ -4,11 +4,9 @@ using DataAccessLayer.Entities;
 using DataAccessLayer.Repositories.Implementations;
 using DataAccessLayer.Repositories.Interfaces;
 using ECommerce.BLL.Services;
-using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using PresentationLayer.Views.Shared;
-using Stripe;
 
 namespace PresentationLayer
 {
@@ -17,14 +15,14 @@ namespace PresentationLayer
         public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
-            
+
             // ADDING Scoped of My Repos 
             builder.Services.AddScoped<IProductRepository, ProductRepository>();
             builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
             builder.Services.AddScoped<IOrderRepository, OrderRepository>();
             builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
             builder.Services.AddScoped<ICartRepository, CartRepository>();
-            
+
             // Add scoped of my Services 
             builder.Services.AddScoped<IProductService, ECommerce.BLL.Services.ProductService>();
             builder.Services.AddScoped<ICategoryService, CategoryService>();
@@ -75,7 +73,7 @@ namespace PresentationLayer
             });
 
             builder.Services.AddControllersWithViews();
-            
+
             // Add session service 
             builder.Services.AddDistributedMemoryCache();
             builder.Services.AddSession(options =>
@@ -90,7 +88,7 @@ namespace PresentationLayer
             {
                 options.ClientId = builder.Configuration["Authentication:Google:ClientId"];
                 options.ClientSecret = builder.Configuration["Authentication:Google:ClientSecret"];
-           })
+            })
             .AddFacebook(options =>
            {
                options.AppId = builder.Configuration["Authentication:Facebook:AppId"];
@@ -109,10 +107,10 @@ namespace PresentationLayer
                 app.UseExceptionHandler("/Home/Error");
                 app.UseHsts();
             }
-            
+
             app.UseHttpsRedirection();
             app.UseStaticFiles();
-            
+
             app.UseRouting();
             app.UseSession();
 
@@ -122,7 +120,7 @@ namespace PresentationLayer
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}");
-                
+
             // ✅ Seed roles and admin user
             using (var scope = app.Services.CreateScope())
             {
@@ -142,13 +140,13 @@ namespace PresentationLayer
 
                     // Create admin user
                     var adminEmail = "admin@shop.com";
-                    var adminPass = "Admin@123"; 
+                    var adminPass = "Admin@123";
                     if (await userManager.FindByEmailAsync(adminEmail) == null)
                     {
-                        var adminUser = new ApplicationUser 
-                        { 
-                            UserName = adminEmail, 
-                            Email = adminEmail, 
+                        var adminUser = new ApplicationUser
+                        {
+                            UserName = adminEmail,
+                            Email = adminEmail,
                             EmailConfirmed = true,
                             FullName = "Administrator"
                         };
@@ -162,7 +160,7 @@ namespace PresentationLayer
                     Console.WriteLine($"Error seeding database: {ex.Message}");
                 }
             }
-            
+
             app.Run();
         }
     }

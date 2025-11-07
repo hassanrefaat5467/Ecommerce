@@ -1,11 +1,6 @@
 ﻿using ECommerce.DAL.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer.Configurations
 {
@@ -15,11 +10,11 @@ namespace DataAccessLayer.Configurations
         {
             builder.HasKey(c => c.Id);
 
-           
+
 
             builder.HasMany(c => c.Products)
                    .WithMany(p => p.Carts)
                    .UsingEntity(j => j.ToTable("CartProducts"));
         }
     }
-    }
+}

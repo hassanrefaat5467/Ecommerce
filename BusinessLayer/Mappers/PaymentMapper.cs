@@ -1,6 +1,4 @@
 ﻿using BusinessLayer.DTOs;
-using ECommerce.DAL.Entities;
-using EcommerceManagement.BLL.DTOs;
 using EcommerceManagement.DAL.Entities;
 
 namespace EcommerceManagement.BLL.Mappers

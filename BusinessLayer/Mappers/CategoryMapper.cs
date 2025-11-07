@@ -12,7 +12,7 @@ public static class CategoryMapper
         {
             Id = dto.Id,
             Name = dto.Name
-            
+
         };
     }
 

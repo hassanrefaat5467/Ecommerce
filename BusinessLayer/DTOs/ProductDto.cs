@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Http;
 
 namespace BusinessLayer.DTOs
 {
@@ -33,14 +28,14 @@ namespace BusinessLayer.DTOs
         // ✅ Validated manually in controller because [Required] doesn't work with IFormFile
         [Display(Name = "Product Image")]
         public IFormFile? ImageFile { get; set; }
-        
+
         public string? CategoryName { get; set; }
-        
+
         public int Quantity { get; set; }
 
         // Track product creator
         public string? CreatedByUserId { get; set; }
-        
+
         // Track creation date
         public DateTime CreatedDate { get; set; }
     }

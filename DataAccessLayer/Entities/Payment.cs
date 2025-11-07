@@ -1,6 +1,4 @@
-﻿using ECommerce.DAL.Entities;
-
-namespace EcommerceManagement.DAL.Entities
+﻿namespace EcommerceManagement.DAL.Entities
 {
     public class Payment
     {

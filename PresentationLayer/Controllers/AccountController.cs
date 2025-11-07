@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using PresentationLayer.Models;
 using System.Security.Claims;
-using System.Threading.Tasks;
 
 namespace PresentationLayer.Controllers
 {

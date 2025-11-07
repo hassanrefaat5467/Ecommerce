@@ -1,7 +1,4 @@
 ﻿using EcommerceManagement.DAL.Entities;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ECommerce.DAL.Entities
 {
@@ -18,7 +15,7 @@ namespace ECommerce.DAL.Entities
 
         // ✅ NEW: Track who created this product (for buyer ownership)
         public string? CreatedByUserId { get; set; }
-        
+
         // ✅ NEW: Track creation date
         public DateTime CreatedDate { get; set; } = DateTime.Now;
 

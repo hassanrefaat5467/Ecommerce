@@ -1,6 +1,5 @@
 ﻿using BusinessLayer.DTOs;
 using BusinessLayer.Interfaces;
-using DataAccessLayer.Repositories.Implementations;
 using DataAccessLayer.Repositories.Interfaces;
 using ECommerce.DAL.Entities;
 using EcommerceManagement.BLL.DTOs;
@@ -13,7 +12,7 @@ namespace ECommerce.BLL.Services
     {
         private readonly IOrderRepository _orderRepo;
         private readonly IProductRepository _productRepo;
-     
+
 
 
 
@@ -90,7 +89,7 @@ namespace ECommerce.BLL.Services
 
             var order = new Order
             {
-                UserId = userId,  
+                UserId = userId,
                 OrderDate = DateTime.Now,
                 TotalPrice = cartProducts.Sum(c => c.Price * c.Quantity),
                 OrderProducts = cartProducts.Select(c => new OrderProduct

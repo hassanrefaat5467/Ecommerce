@@ -11,7 +11,7 @@ namespace ECommerce.BLL.Services
 
         public ProductService(IProductRepository productRepo)
         {
-          _productRepo = productRepo;
+            _productRepo = productRepo;
         }
 
         public async Task<IEnumerable<ProductDto>> GetAllAsync()

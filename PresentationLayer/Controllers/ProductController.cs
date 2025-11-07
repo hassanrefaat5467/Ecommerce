@@ -18,7 +18,7 @@ namespace PresentationLayer.Controllers
             _productService = productService;
             _categoryService = categoryService;
         }
-        
+
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Index(string search, int page = 1)
@@ -29,11 +29,11 @@ namespace PresentationLayer.Controllers
             // ✅ Apply search filter if search term is provided
             if (!string.IsNullOrWhiteSpace(search))
             {
-                allProducts = allProducts.Where(p => 
+                allProducts = allProducts.Where(p =>
                     p.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
                     (p.CategoryName != null && p.CategoryName.Contains(search, StringComparison.OrdinalIgnoreCase))
                 ).ToList();
-                
+
                 ViewData["CurrentFilter"] = search;
             }
 
@@ -63,7 +63,7 @@ namespace PresentationLayer.Controllers
 
             return View(products);
         }
-        
+
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Details()
@@ -99,11 +99,12 @@ namespace PresentationLayer.Controllers
         public IActionResult TestPost([FromForm] string testName, [FromForm] IFormFile testFile)
         {
             Console.WriteLine($"TestPost called - Name: {testName}, File: {testFile?.FileName}");
-            return Ok(new { 
-                message = "POST works!", 
-                name = testName, 
+            return Ok(new
+            {
+                message = "POST works!",
+                name = testName,
                 fileName = testFile?.FileName,
-                fileSize = testFile?.Length 
+                fileSize = testFile?.Length
             });
         }
 
@@ -124,7 +125,7 @@ namespace PresentationLayer.Controllers
             try
             {
                 Console.WriteLine("=== CREATE PRODUCT START ===");
-                
+
                 // ✅ NEW: Debug incoming request
                 Console.WriteLine("=== REQUEST DEBUG ===");
                 Console.WriteLine($"Request Content-Type: {Request.ContentType}");
@@ -139,12 +140,12 @@ namespace PresentationLayer.Controllers
                     }
                 }
                 Console.WriteLine("=== END REQUEST DEBUG ===");
-                
+
                 Console.WriteLine($"Step 1: Loading categories...");
-                
+
                 var categories = await _categoryService.GetAllAsync();
                 ViewBag.Categories = new SelectList(categories, "Id", "Name", productDto.CategoryId);
-                
+
                 Console.WriteLine($"Step 2: Checking ModelState... Valid: {ModelState.IsValid}");
                 if (!ModelState.IsValid)
                 {
@@ -171,7 +172,7 @@ namespace PresentationLayer.Controllers
                     Console.WriteLine($"ImageFile Length: {productDto.ImageFile.Length}");
                     Console.WriteLine($"ImageFile FileName: {productDto.ImageFile.FileName}");
                 }
-                
+
                 if (productDto.ImageFile == null || productDto.ImageFile.Length == 0)
                 {
                     Console.WriteLine("ERROR: No image file uploaded");
@@ -184,7 +185,7 @@ namespace PresentationLayer.Controllers
                 var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif", ".webp" };
                 var extension = Path.GetExtension(productDto.ImageFile.FileName).ToLowerInvariant();
                 Console.WriteLine($"File extension: {extension}");
-                
+
                 if (!allowedExtensions.Contains(extension))
                 {
                     Console.WriteLine($"ERROR: Invalid file type {extension}");
@@ -205,7 +206,7 @@ namespace PresentationLayer.Controllers
                 Console.WriteLine($"Step 6: Creating uploads directory...");
                 var uploads = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images");
                 Console.WriteLine($"Uploads path: {uploads}");
-                
+
                 if (!Directory.Exists(uploads))
                 {
                     Console.WriteLine("Creating directory...");
@@ -239,7 +240,7 @@ namespace PresentationLayer.Controllers
                 productDto.Image = productDto.Photo;
                 productDto.CreatedByUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
                 productDto.CreatedDate = DateTime.Now;
-                
+
                 Console.WriteLine($"Product Name: {productDto.Name}");
                 Console.WriteLine($"Product Price: {productDto.Price}");
                 Console.WriteLine($"Product CategoryId: {productDto.CategoryId}");
@@ -249,7 +250,7 @@ namespace PresentationLayer.Controllers
 
                 Console.WriteLine($"Step 9: Saving to database...");
                 await _productService.AddAsync(productDto);
-                
+
                 Console.WriteLine("=== CREATE PRODUCT SUCCESS ===");
                 TempData["SuccessMessage"] = "✅ Product added successfully!";
                 return RedirectToAction(nameof(Index));
@@ -261,7 +262,7 @@ namespace PresentationLayer.Controllers
                 Console.WriteLine($"ERROR Message: {ex.Message}");
                 Console.WriteLine($"ERROR Source: {ex.Source}");
                 Console.WriteLine($"Stack Trace: {ex.StackTrace}");
-                
+
                 if (ex.InnerException != null)
                 {
                     Console.WriteLine($"Inner Exception Type: {ex.InnerException.GetType().Name}");
@@ -309,7 +310,7 @@ namespace PresentationLayer.Controllers
 
             return View(product);
         }
-        
+
         [Authorize(Roles = "Admin,Buyer")]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -340,7 +341,7 @@ namespace PresentationLayer.Controllers
             if (productDto.ImageFile != null && productDto.ImageFile.Length > 0)
             {
                 var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/images");
-                Directory.CreateDirectory(uploadsFolder); 
+                Directory.CreateDirectory(uploadsFolder);
 
                 var uniqueFileName = Guid.NewGuid().ToString() + Path.GetExtension(productDto.ImageFile.FileName);
                 var filePath = Path.Combine(uploadsFolder, uniqueFileName);

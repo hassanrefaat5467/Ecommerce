@@ -80,7 +80,7 @@ namespace PresentationLayer.Controllers
         {
             var cart = GetCart();
             var item = cart?.FirstOrDefault(x => x.ProductId == id);
-            
+
             if (item != null)
             {
                 var itemName = item.Name;
@@ -102,7 +102,7 @@ namespace PresentationLayer.Controllers
         {
             var cart = GetCart();
             var itemCount = cart?.Count ?? 0;
-            
+
             HttpContext.Session.Remove("Cart");
             TempData["SuccessMessage"] = $"🧹 Cart cleared successfully! ({itemCount} item(s) removed)";
             return RedirectToAction("Index");
@@ -123,16 +123,16 @@ namespace PresentationLayer.Controllers
             {
                 // ✅ Get the logged-in user's ID
                 var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-                
+
                 if (string.IsNullOrEmpty(userId))
                 {
                     TempData["ErrorMessage"] = "🔒 You must be logged in to checkout.";
                     return RedirectToAction("Login", "Account", new { returnUrl = Url.Action("Index", "Cart") });
                 }
-                     
+
                 // Create order with the actual user ID
                 var orderId = await _orderService.CreateFromCartAsync(userId, cart);
-                
+
                 HttpContext.Session.Remove("Cart");
                 TempData["SuccessMessage"] = $"✅ Order #{orderId} created successfully! Complete payment to confirm.";
                 return RedirectToAction("Index", "Order");
