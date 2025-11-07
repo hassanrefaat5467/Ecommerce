@@ -19,7 +19,9 @@ namespace EcommerceManagement.BLL.Mappers
                 CategoryId = product.CategoryId,
                 Image = product.Image,
                 Photo = product.Photo,
-                CategoryName = product.Category?.Name
+                CategoryName = product.Category?.Name,
+                CreatedByUserId = product.CreatedByUserId,
+                CreatedDate = product.CreatedDate
             };
         }
 
@@ -36,7 +38,10 @@ namespace EcommerceManagement.BLL.Mappers
                 Description = dto.Description,
                 CategoryId = dto.CategoryId,
                 Image = imageValue,
-                Photo = dto.Photo
+                Photo = dto.Photo ?? dto.Image, // Ensure Photo is set from ImageFile if available
+                CreatedByUserId = dto.CreatedByUserId,
+                // Fix: If CreatedDate is not set (MinValue), use DateTime.Now
+                CreatedDate = dto.CreatedDate == DateTime.MinValue ? DateTime.Now : dto.CreatedDate
             };
         }
     }

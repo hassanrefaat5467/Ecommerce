@@ -58,7 +58,9 @@ namespace PresentationLayer.Controllers
             Response.Headers.Add("Location", session.Url);
             return new StatusCodeResult(303);
         }
-        [HttpPost]
+        
+        // ✅ Changed from [HttpPost] to [HttpGet] since Stripe redirects with GET request
+        [HttpGet]
         public async Task<IActionResult> Success(int orderId)
         {
             // ✅ 1. Update order status to "Paid"
@@ -70,10 +72,11 @@ namespace PresentationLayer.Controllers
             // ✅ 3. Success message
             TempData["SuccessMessage"] = $"🎉 Payment successful! Order #{orderId} confirmed.";
 
-            // ✅ 4. Redirect to orders page or details
-            return RedirectToAction("Index", "Order");
+            // ✅ 4. Redirect to order details page instead of order list
+            return RedirectToAction("Details", "Order", new { id = orderId });
         }
 
+        [HttpGet]
         public IActionResult Cancel(int orderId)
         {
             TempData["ErrorMessage"] = $"❌ Payment was canceled for Order #{orderId}.";

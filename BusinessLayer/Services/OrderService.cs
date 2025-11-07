@@ -23,12 +23,20 @@ namespace ECommerce.BLL.Services
             _productRepo = productRepo;
         }
 
-        // ✅ Get all orders
+        // ✅ Get all orders (for admin)
         public async Task<IEnumerable<OrderDto>> GetAllAsync()
         {
             var orders = await _orderRepo.GetAllAsync();
             return orders.Select(OrderMapper.ToDto);
         }
+
+        // ✅ NEW: Get orders by user ID
+        public async Task<IEnumerable<OrderDto>> GetOrdersByUserIdAsync(string userId)
+        {
+            var orders = await _orderRepo.GetByUserIdAsync(userId);
+            return orders.Select(OrderMapper.ToDto);
+        }
+
         public void UpdateOrderStatus(int orderId, string newStatus)
         {
             var order = _orderRepo.GetByIdAsync(orderId).Result;

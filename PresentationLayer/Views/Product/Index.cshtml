@@ -3,95 +3,164 @@
 
 @{
     ViewData["Title"] = "Products";
-}
-
-<h2 class="text-center mb-4">Our Products</h2>
-
-<!-- Auto-dismissing alerts for TempData -->
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="alert alert-success alert-dismissible fade show mt-3 auto-dismiss" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
-}
-@if (TempData["ErrorMessage"] != null)
-{
-    <div class="alert alert-danger alert-dismissible fade show mt-3 auto-dismiss" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-    </div>
+    var searchQuery = ViewBag.SearchQuery as string;
 }
 
 <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            @if (!string.IsNullOrWhiteSpace(searchQuery))
+       {
+  <span>Search Results for "@searchQuery"</span>
+          }
+            else
+ {
+       <span>Our Products</span>
+            }
+        </h2>
+        
+        @if (User.IsInRole("Admin") || User.IsInRole("Buyer"))
+   {
+       <a asp-controller="Product" asp-action="Create" class="btn btn-success">
+      <i class="bi bi-plus-circle"></i> Add New Product
+      </a>
+        }
+    </div>
+
+    <!-- Auto-dismissing alerts for TempData -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+      <div class="alert alert-success alert-dismissible fade show mt-3 auto-dismiss" role="alert">
+      <i class="bi bi-check-circle-fill me-2"></i>@TempData["SuccessMessage"]
+         <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-3 auto-dismiss" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(searchQuery))
+    {
+      <div class="alert alert-info d-flex justify-content-between align-items-center">
+       <span>
+                <i class="bi bi-info-circle me-2"></i>
+      Found <strong>@Model.Count()</strong> product(s) matching your search.
+         </span>
+  <a asp-controller="Product" asp-action="Index" class="btn btn-sm btn-outline-secondary">
+                <i class="bi bi-x-circle"></i> Clear Search
+            </a>
+        </div>
+    }
+
     <div class="row">
         @if (Model != null && Model.Any())
         {
-            @foreach (var product in Model)
+    @foreach (var product in Model)
             {
-                var imgSrc = product.Photo ?? product.Image ?? "/images/placeholder.png";
-                <div class="col-md-4 mb-4">
-                    <div class="card shadow-sm border-0 rounded-3 h-100">
-                        <img src="@imgSrc" class="card-img-top" alt="@product.Name" style="height:250px; object-fit:cover;">
-                        <div class="card-body text-center d-flex flex-column">
-                            <h5 class="card-title">@product.Name</h5>
-                            <p class="card-text text-success fw-bold">@product.Price.ToString("C")</p>
-                            
-                            <!-- Form submit for Add to Cart -->
-                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="mt-auto">
-                                <input type="hidden" name="id" value="@product.Id" />
-                                <button type="submit" class="btn btn-primary w-100">
-                                    <i class="bi bi-cart-plus"></i> Add to Cart
-                                </button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            }
+    var imgSrc = product.Photo ?? product.Image ?? "/images/placeholder.png";
+         <div class="col-md-4 mb-4">
+          <div class="card shadow-sm border-0 rounded-3 h-100">
+           <img src="@imgSrc" class="card-img-top" alt="@product.Name" style="height:250px; object-fit:cover;">
+    <div class="card-body text-center d-flex flex-column">
+             <h5 class="card-title">@product.Name</h5>
+        @if (!string.IsNullOrEmpty(product.CategoryName))
+           {
+  <p class="text-muted small mb-2">
+   <i class="bi bi-tag"></i> @product.CategoryName
+        </p>
+  }
+     <p class="card-text text-success fw-bold">@product.Price.ToString("C")</p>
+              
+        <!-- Form submit for Add to Cart -->
+          <form asp-controller="Cart" asp-action="AddToCart" method="post" class="mt-auto">
+    <input type="hidden" name="id" value="@product.Id" />
+           <button type="submit" class="btn btn-primary w-100">
+          <i class="bi bi-cart-plus"></i> Add to Cart
+              </button>
+       </form>
+  </div>
+   </div>
+            </div>
+         }
         }
         else
+  {
+            <div class="col-12 text-center py-5">
+      <i class="bi bi-inbox display-1 text-muted"></i>
+             <p class="text-muted mt-3 fs-5">
+         @if (!string.IsNullOrWhiteSpace(searchQuery))
+         {
+             <span>No products found matching "@searchQuery".</span>
+     }
+         else
         {
-            <div class="col-12 text-center">
-                <p class="text-muted">No products available.</p>
-            </div>
+          <span>No products available.</span>
         }
+             </p>
+                @if (!string.IsNullOrWhiteSpace(searchQuery))
+      {
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary mt-3">
+         View All Products
+          </a>
+         }
+      </div>
+   }
     </div>
 
     @if (ViewBag.TotalPages > 1)
     {
-        <div class="d-flex justify-content-center mt-4">
+     <div class="d-flex justify-content-center mt-4">
             <nav aria-label="Page navigation">
-                <ul class="pagination">
-                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
-                    {
-                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
-                            <a class="page-link" href="@Url.Action("Index", new { page = i })">@i</a>
-                        </li>
-                    }
-                </ul>
-            </nav>
+       <ul class="pagination">
+  @* Previous Button *@
+       <li class="page-item @(ViewBag.CurrentPage == 1 ? "disabled" : "")">
+            <a class="page-link" href="@Url.Action("Index", new { search = searchQuery, page = ViewBag.CurrentPage - 1 })" aria-label="Previous">
+ <span aria-hidden="true">&laquo;</span>
+</a>
+                </li>
+
+   @* Page Numbers *@
+            @for (int i = 1; i <= ViewBag.TotalPages; i++)
+ {
+         <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+         <a class="page-link" href="@Url.Action("Index", new { search = searchQuery, page = i })">@i</a>
+    </li>
+           }
+
+    @* Next Button *@
+ <li class="page-item @(ViewBag.CurrentPage == ViewBag.TotalPages ? "disabled" : "")">
+   <a class="page-link" href="@Url.Action("Index", new { search = searchQuery, page = ViewBag.CurrentPage + 1 })" aria-label="Next">
+                  <span aria-hidden="true">&raquo;</span>
+      </a>
+  </li>
+           </ul>
+          </nav>
         </div>
     }
 </div>
 
 @section Scripts {
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Auto-dismiss alerts after 4 seconds
+      document.addEventListener('DOMContentLoaded', function() {
+     // Auto-dismiss alerts after 4 seconds
             const alerts = document.querySelectorAll('.auto-dismiss');
             
-            // Scroll to alert smoothly if present
-            if (alerts.length > 0) {
-                alerts[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+     // Scroll to alert smoothly if present
+   if (alerts.length > 0) {
+          alerts[0].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
-            
+   
             alerts.forEach(function(alert) {
-                setTimeout(function() {
-                    const bsAlert = new bootstrap.Alert(alert);
-                    bsAlert.close();
-                }, 4000);
-            });
-        });
+       setTimeout(function() {
+           const bsAlert = new bootstrap.Alert(alert);
+           bsAlert.close();
+ }, 4000);
+         });
+     });
     </script>
 }
 

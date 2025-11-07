@@ -1,0 +1,46 @@
+[data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-tertiary: #3a3a3a;
+    --text-primary: #e9ecef;
+    --text-secondary: #adb5bd;
+    --border-color: #495057;
+    --card-bg: #2d2d2d;
+    --card-shadow: rgba(0, 0, 0, 0.5);
+    --input-bg: #3a3a3a;
+    --input-border: #495057;
+    --navbar-bg: #2d2d2d;
+    --navbar-text: #e9ecef;
+    --link-color: #6ea8fe;
+    --link-hover: #9ec5fe;
+    --navbar-toggler-filter: invert(1);
+}
+
+[data-theme="dark"] .top-bar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+[data-theme="dark"] .top-bar-text {
+    color: white;
+}
+
+[data-theme="dark"] .table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+[data-theme="dark"] .navbar-brand .brand-name {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="dark"] .social-link {
+    background: #6366f1;
+}
+
+[data-theme="dark"] .social-link:hover {
+    background: #4f46e5;
+}

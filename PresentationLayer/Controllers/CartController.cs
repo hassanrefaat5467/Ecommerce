@@ -1,10 +1,13 @@
 ﻿using BusinessLayer.DTOs;
 using BusinessLayer.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using System.Security.Claims;
 
 namespace PresentationLayer.Controllers
 {
+    [Authorize(Roles = "Admin, User ,Buyer")]
     public class CartController : Controller
     {
         private readonly IProductService _productService;
@@ -16,7 +19,7 @@ namespace PresentationLayer.Controllers
             _orderService = orderService;
         }
 
-        private List<CartProductDto> GetCart()
+        private List<CartProductDto>? GetCart()
         {
             var sessionData = HttpContext.Session.GetString("Cart");
             return string.IsNullOrEmpty(sessionData)
@@ -32,9 +35,7 @@ namespace PresentationLayer.Controllers
         public IActionResult Index()
         {
             var cart = GetCart();
-            ViewBag.Total = cart.Sum(x => x.Price * x.Quantity);
-            ViewBag.SuccessMessage = TempData["SuccessMessage"];
-            ViewBag.ErrorMessage = TempData["ErrorMessage"];
+            ViewBag.Total = cart?.Sum(x => x.Price * x.Quantity) ?? 0;
             return View(cart);
         }
 
@@ -44,17 +45,21 @@ namespace PresentationLayer.Controllers
             var product = await _productService.GetByIdAsync(id);
             if (product == null)
             {
-                TempData["ErrorMessage"] = "Product not found.";
+                TempData["ErrorMessage"] = "❌ Product not found.";
                 return RedirectToAction("Index", "Product");
             }
 
             var cart = GetCart();
-            var existing = cart.FirstOrDefault(x => x.ProductId == id);
+            var existing = cart?.FirstOrDefault(x => x.ProductId == id);
 
             if (existing != null)
+            {
                 existing.Quantity++;
+                TempData["SuccessMessage"] = $"✅ {product.Name} quantity updated in cart! (x{existing.Quantity})";
+            }
             else
-                cart.Add(new CartProductDto
+            {
+                cart?.Add(new CartProductDto
                 {
                     ProductId = id,
                     Name = product.Name,
@@ -62,9 +67,10 @@ namespace PresentationLayer.Controllers
                     ImageUrl = product.Photo,
                     Quantity = 1
                 });
+                TempData["SuccessMessage"] = $"✅ {product.Name} added to cart!";
+            }
 
             SaveCart(cart);
-            TempData["SuccessMessage"] = $"{product.Name} added to cart!";
             return RedirectToAction("Index", "Product");
         }
 
@@ -73,12 +79,20 @@ namespace PresentationLayer.Controllers
         public IActionResult Remove(int id)
         {
             var cart = GetCart();
-            var item = cart.FirstOrDefault(x => x.ProductId == id);
+            var item = cart?.FirstOrDefault(x => x.ProductId == id);
+            
             if (item != null)
-                cart.Remove(item);
+            {
+                var itemName = item.Name;
+                cart?.Remove(item);
+                SaveCart(cart);
+                TempData["SuccessMessage"] = $"🗑️ {itemName} removed from cart successfully.";
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "❌ Item not found in cart.";
+            }
 
-            SaveCart(cart);
-            TempData["SuccessMessage"] = "Product removed from cart.";
             return RedirectToAction("Index");
         }
 
@@ -86,8 +100,11 @@ namespace PresentationLayer.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Clear()
         {
+            var cart = GetCart();
+            var itemCount = cart?.Count ?? 0;
+            
             HttpContext.Session.Remove("Cart");
-            TempData["SuccessMessage"] = "Cart cleared successfully.";
+            TempData["SuccessMessage"] = $"🧹 Cart cleared successfully! ({itemCount} item(s) removed)";
             return RedirectToAction("Index");
         }
 
@@ -98,28 +115,33 @@ namespace PresentationLayer.Controllers
             var cart = GetCart();
             if (cart == null || !cart.Any())
             {
-                TempData["ErrorMessage"] = "Your cart is empty!";
+                TempData["ErrorMessage"] = "❌ Your cart is empty! Add some products first.";
                 return RedirectToAction("Index");
             }
 
             try
             {
-                // ✅ Use null for guest orders (no authentication required)
-                var orderId = await _orderService.CreateFromCartAsync(null, cart);
+                // ✅ Get the logged-in user's ID
+                var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+                
+                if (string.IsNullOrEmpty(userId))
+                {
+                    TempData["ErrorMessage"] = "🔒 You must be logged in to checkout.";
+                    return RedirectToAction("Login", "Account", new { returnUrl = Url.Action("Index", "Cart") });
+                }
+                     
+                // Create order with the actual user ID
+                var orderId = await _orderService.CreateFromCartAsync(userId, cart);
                 
                 HttpContext.Session.Remove("Cart");
-                TempData["SuccessMessage"] = $"✅ Your order #{orderId} has been placed successfully!";
+                TempData["SuccessMessage"] = $"✅ Order #{orderId} created successfully! Complete payment to confirm.";
                 return RedirectToAction("Index", "Order");
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Failed to complete checkout: {ex.Message}";
-                System.IO.File.AppendAllText("wwwroot/debug-log.txt",
-                    $"Checkout error: {ex}{Environment.NewLine}");
+                TempData["ErrorMessage"] = $"❌ Checkout failed: {ex.Message}";
                 return RedirectToAction("Index");
             }
-
-
         }
     }
 }

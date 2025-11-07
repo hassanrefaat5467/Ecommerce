@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Test Form";
+}
+
+<h2>Simple Test Form</h2>
+
+<form action="/Product/TestPost" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    
+    <div class="mb-3">
+        <label for="testName">Name:</label>
+        <input type="text" name="testName" id="testName" class="form-control" value="Test Product" />
+    </div>
+    
+    <div class="mb-3">
+        <label for="testFile">File:</label>
+        <input type="file" name="testFile" id="testFile" class="form-control" />
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Test Submit</button>
+</form>
+
+<hr />
+
+<h3>Test Results:</h3>
+<p>If this form works but the Create form doesn't, we know the issue is with the ProductDto model binding.</p>

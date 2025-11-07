@@ -36,8 +36,6 @@ namespace ECommerce.BLL.Services
 
             var entity = ProductMapper.ToEntity(productDto);
             await _productRepo.AddAsync(entity);
-
-
         }
 
         public async Task UpdateAsync(ProductDto productDto)
@@ -50,6 +48,10 @@ namespace ECommerce.BLL.Services
             existing.Description = productDto.Description;
             existing.Price = productDto.Price;
             existing.CategoryId = productDto.CategoryId;
+            existing.Photo = productDto.Photo;
+            existing.Image = productDto.Image;
+            existing.CreatedByUserId = productDto.CreatedByUserId;
+            existing.CreatedDate = productDto.CreatedDate;
 
             await _productRepo.UpdateAsync(existing);
         }

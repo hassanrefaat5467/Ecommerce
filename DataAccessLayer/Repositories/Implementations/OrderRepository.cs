@@ -28,6 +28,18 @@ namespace DataAccessLayer.Repositories.Implementations
                 .ToListAsync();
         }
 
+        public async Task<IEnumerable<Order>> GetByUserIdAsync(string userId)
+        {
+            // ✅ NEW: Get orders for a specific user
+            return await _context.Orders
+                .Include(o => o.OrderProducts)
+                    .ThenInclude(op => op.Product)
+                .Include(o => o.Payment)
+                .Where(o => o.UserId == userId)
+                .OrderByDescending(o => o.OrderDate)
+                .ToListAsync();
+        }
+
         public async Task<Order?> GetByIdAsync(int id)
         {
             return await _context.Orders

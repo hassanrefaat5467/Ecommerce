@@ -4,178 +4,150 @@
     ViewData["Title"] = "Orders";
 }
 
-<h2 class="text-center mb-4">📦 All Orders</h2>
+<h2 class="text-center mb-4"><i class="bi bi-box-seam"></i> All Orders</h2>
 
 <!-- ✅ Auto-dismissing TempData alerts -->
 @if (TempData["SuccessMessage"] != null)
 {
     <div class="alert alert-success alert-dismissible fade show auto-dismiss" role="alert">
-        <i class="bi bi-check-circle-fill me-2"></i>
+   <i class="bi bi-check-circle-fill me-2"></i>
         <strong>Success!</strong> @TempData["SuccessMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
 
 @if (TempData["ErrorMessage"] != null)
 {
     <div class="alert alert-danger alert-dismissible fade show auto-dismiss" role="alert">
-        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+ <i class="bi bi-exclamation-triangle-fill me-2"></i>
         <strong>Error!</strong> @TempData["ErrorMessage"]
-        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
 }
 
 <div class="table-responsive">
     <table class="table table-bordered table-hover shadow-sm mt-4">
         <thead class="table-dark">
-            <tr>
-                <th>Order #</th>
-                <th>Date</th>
-                <th>Total Price</th>
-                <th>User</th>
+     <tr>
+  <th>Order #</th>
+              <th>Date</th>
+      <th>Total Price</th>
+        <th>User</th>
                 <th>Products</th>
-                <th>Actions</th>
-                <th>Status</th>
-                <th>Payment</th>
-
-            </tr>
-        </thead>
+     <th>Status</th>
+     <th>Payment</th>
+        <th>Actions</th>
+    </tr>
+ </thead>
         <tbody>
-            @if (Model != null && Model.Any())
-            {
-                @foreach (var order in Model)
-                {
-                    <tr>
-                        <td><strong>#@order.Id</strong></td>
-                        <td>@order.OrderDate.ToString("MMM dd, yyyy")</td>
-                        <td class="text-success fw-bold">@order.TotalPrice.ToString("C")</td>
-                        <td>
-                            @if (string.IsNullOrEmpty(order.UserId))
-                            {
-                                <span class="text-muted">Guest</span>
-                            }
-                            else
-                            {
-                                @order.UserId
-                            }
-                        </td>
-                        <td>
-                            @if (order.Products != null && order.Products.Any())
-                            {
-                                <ul class="list-unstyled mb-0">
-                                    @foreach (var orderProduct in order.Products)
-                                    {
-                                        <li class="mb-1">
-                                            @if (orderProduct.Product != null)
-                                            {
-                                                <strong>@orderProduct.Product.Name</strong>
-                                                <span class="text-success ms-1">@orderProduct.Product.Price.ToString("C")</span>
-                                            }
-                                            else
-                                            {
-                                                <span class="text-danger">Product deleted</span>
-                                            }
-                                        </li>
-                                    }
-                                </ul>
-                            }
-                            else
-                            {
-                                <span class="text-muted">No products</span>
-                            }
-                        </td>
-                      
-                        <td>
-                            <!-- ✅ Button triggers modal instead of alert -->
-                            <button type="button" class="btn btn-danger btn-sm" 
-                                    data-bs-toggle="modal" 
-                                    data-bs-target="#deleteModal@(order.Id)">
-                                <i class="bi bi-trash"></i> Delete
-                            </button>
-
-
-                            <!-- ✅ Delete Confirmation Modal -->
-                            <div class="modal fade" id="deleteModal@(order.Id)" tabindex="-1" aria-labelledby="deleteModalLabel@(order.Id)" aria-hidden="true">
-                                <div class="modal-dialog modal-dialog-centered">
-                                    <div class="modal-content">
-                                        <div class="modal-header bg-danger text-white">
-                                            <h5 class="modal-title" id="deleteModalLabel@(order.Id)">
-                                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
-                                                Confirm Delete
-                                            </h5>
-                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <p class="mb-2">Are you sure you want to delete <strong>Order #@order.Id</strong>?</p>
-                                            <div class="alert alert-warning mb-0">
-                                                <i class="bi bi-info-circle me-2"></i>
-                                                <small>This action cannot be undone.</small>
-                                            </div>
-                                        </div>
-                                        <div class="modal-footer">
-                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                                <i class="bi bi-x-circle"></i> No, Cancel
-                                            </button>
-                                            <form asp-action="Delete" asp-controller="Order" method="post" class="d-inline">
-                                                @Html.AntiForgeryToken()
-                                                <input type="hidden" name="id" value="@order.Id" />
-                                                <button type="submit" class="btn btn-danger">
-                                                    <i class="bi bi-check-circle"></i> Yes, Delete
-                                                </button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </td>
-                        <td>
-                            @if (string.Equals(order.Status, "Paid", StringComparison.OrdinalIgnoreCase))
-                            {
-                                <span class="badge bg-success"><i class="bi bi-check-circle"></i> Paid</span>
-                            }
-                            else if (string.Equals(order.Status, "Canceled", StringComparison.OrdinalIgnoreCase))
-                            {
-                                <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Canceled</span>
-                            }
-                            else
-                            {
-                                <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending</span>
-                            }
-                        </td>
-
-                        <!-- ✅ NEW Payment Column -->
-                        <td>
-                            @if (order.Status == "Paid")
-                            {
-                                <button class="btn btn-success btn-sm" disabled>
-                                    <i class="bi bi-check-circle"></i> Already Paid
-                                </button>
-                            }
-                            else
-                            {
-                                <form asp-controller="Payment" asp-action="Checkout" method="post" class="d-inline">
-                                    <input type="hidden" name="orderId" value="@order.Id" />
-                                    <input type="hidden" name="totalPrice" value="@order.TotalPrice" />
-                                    <button type="submit" class="btn btn-primary btn-sm">
-                                        <i class="bi bi-credit-card"></i> Pay with Stripe
-                                    </button>
-                                </form>
-                            }
-                        </td>
-
-
-                    </tr>
-                }
-            }
+        @if (Model != null && Model.Any())
+  {
+      @foreach (var order in Model)
+     {
+                 <tr>
+            <td><strong>#@order.Id</strong></td>
+<td>@order.OrderDate.ToString("MMM dd, yyyy")</td>
+   <td class="text-success fw-bold">@order.TotalPrice.ToString("C")</td>
+              <td>
+     @if (string.IsNullOrEmpty(order.UserId))
+{
+          <span class="text-muted">Guest</span>
+      }
+    else
+    {
+@order.UserId
+              }
+              </td>
+           <td>
+        @if (order.Products != null && order.Products.Any())
+         {
+     <ul class="list-unstyled mb-0">
+           @foreach (var orderProduct in order.Products)
+           {
+        <li class="mb-1">
+            @if (orderProduct.Product != null)
+  {
+         <strong>@orderProduct.Product.Name</strong>
+ <span class="text-success ms-1">@orderProduct.Product.Price.ToString("C")</span>
+                 }
             else
+  {
+  <span class="text-danger">Product deleted</span>
+               }
+ </li>
+                 }
+            </ul>
+          }
+        else
+      {
+           <span class="text-muted">No products</span>
+ }
+                </td>
+      
+               <td>
+        @if (string.Equals(order.Status, "Paid", StringComparison.OrdinalIgnoreCase))
+     {
+   <span class="badge bg-success"><i class="bi bi-check-circle"></i> Paid</span>
+   }
+      else if (string.Equals(order.Status, "Canceled", StringComparison.OrdinalIgnoreCase))
+                 {
+   <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Canceled</span>
+    }
+       else
+          {
+      <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> Pending</span>
+     }
+             </td>
+
+            <!-- ✅ Payment Column -->
+  <td>
+        @if (order.Status == "Paid")
+             {
+ <button class="btn btn-success btn-sm" disabled>
+       <i class="bi bi-check-circle"></i> Already Paid
+            </button>
+    }
+        else
+                 {
+       <form asp-controller="Payment" asp-action="Checkout" method="post" class="d-inline">
+                   <input type="hidden" name="orderId" value="@order.Id" />
+      <input type="hidden" name="totalPrice" value="@order.TotalPrice" />
+     <button type="submit" class="btn btn-primary btn-sm">
+     <i class="bi bi-credit-card"></i> Pay with Stripe
+         </button>
+   </form>
+       }
+   </td>
+
+           <!-- ✅ Actions Column -->
+       <td>
+      <div class="btn-group" role="group">
+             <!-- View Details Button -->
+        <a asp-controller="Order" asp-action="Details" asp-route-id="@order.Id" 
+          class="btn btn-info btn-sm" title="View Details">
+         <i class="bi bi-eye"></i> Details
+                </a>
+          
+    <!-- Delete Button (Triggers Modal) -->
+           <button type="button" class="btn btn-danger btn-sm" 
+         data-bs-toggle="modal" 
+     data-bs-target="#deleteModal@(order.Id)"
+             title="Delete Order">
+ <i class="bi bi-trash"></i> Delete
+        </button>
+     </div>
+          </td>
+       </tr>
+        }
+       }
+  else
             {
-                <tr>
-                    <td colspan="6" class="text-center text-muted py-5">
-                        <i class="bi bi-inbox display-4 d-block mb-3"></i>
-                        <p class="fs-5">No orders available.</p>
-                    </td>
-                </tr>
+          <tr>
+          <td colspan="8" class="text-center text-muted py-5">
+       <i class="bi bi-inbox display-4 d-block mb-3"></i>
+    <p class="fs-5">No orders available.</p>
+          </td>
+           </tr>
             }
         </tbody>
     </table>
@@ -186,37 +158,75 @@
 {
     <div class="card mt-4 shadow-sm">
         <div class="card-body">
-            <div class="row">
-                <div class="col-md-6">
-                    <h5>
-                        <i class="bi bi-receipt"></i> Total Orders: 
-                        <span class="badge bg-primary fs-6">@Model.Count()</span>
-                    </h5>
-                </div>
+          <div class="row">
+           <div class="col-md-6">
+           <h5>
+    <i class="bi bi-receipt"></i> Total Orders: 
+            <span class="badge bg-primary fs-6">@Model.Count()</span>
+        </h5>
+   </div>
                 <div class="col-md-6 text-end">
-                    <h5>
-                        <i class="bi bi-cash-stack"></i> Total Revenue: 
-                        <span class="text-success fw-bold">@Model.Sum(o => o.TotalPrice).ToString("C")</span>
-                    </h5>
+  <h5>
+  <i class="bi bi-cash-stack"></i> Total Revenue: 
+      <span class="text-success fw-bold">@Model.Sum(o => o.TotalPrice).ToString("C")</span>
+          </h5>
                 </div>
             </div>
         </div>
     </div>
 }
 
+<!-- ✅ DELETE MODALS (Outside table to prevent flickering) -->
+@if (Model != null && Model.Any())
+{
+    @foreach (var order in Model)
+    {
+        <div class="modal fade" id="deleteModal@(order.Id)" tabindex="-1" aria-labelledby="deleteModalLabel@(order.Id)" aria-hidden="true">
+       <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+   <div class="modal-header bg-danger text-white">
+      <h5 class="modal-title" id="deleteModalLabel@(order.Id)">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+  Confirm Delete
+          </h5>
+         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+     </div>
+      <div class="modal-body">
+        <p class="mb-2">Are you sure you want to delete <strong>Order #@order.Id</strong>?</p>
+     <div class="alert alert-warning mb-0">
+            <i class="bi bi-info-circle me-2"></i>
+            <small>This action cannot be undone.</small>
+    </div>
+        </div>
+<div class="modal-footer">
+<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+     <i class="bi bi-x-circle"></i> No, Cancel
+ </button>
+         <form asp-action="Delete" asp-controller="Order" method="post" class="d-inline">
+            @Html.AntiForgeryToken()
+      <input type="hidden" name="id" value="@order.Id" />
+        <button type="submit" class="btn btn-danger">
+     <i class="bi bi-check-circle"></i> Yes, Delete
+     </button>
+            </form>
+          </div>
+       </div>
+     </div>
+        </div>
+    }
+}
+
 @section Scripts {
     <script>
         // ✅ Auto-dismiss alerts after 4 seconds
         document.addEventListener('DOMContentLoaded', function() {
-            const alerts = document.querySelectorAll('.auto-dismiss');
-            alerts.forEach(function(alert) {
-                setTimeout(function() {
-                    const bsAlert = new bootstrap.Alert(alert);
-                    bsAlert.close();
-                }, 4000);
-            });
+     const alerts = document.querySelectorAll('.auto-dismiss');
+     alerts.forEach(function(alert) {
+       setTimeout(function() {
+      const bsAlert = new bootstrap.Alert(alert);
+        bsAlert.close();
+     }, 4000);
+});
         });
     </script>
 }
-@* 4242 4242 4242 4242
-12/34  123 *@

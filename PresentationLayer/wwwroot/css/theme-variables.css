@@ -1,0 +1,333 @@
+/* ===== BODY & MAIN ELEMENTS ===== */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+    background: var(--navbar-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.top-bar-text {
+    color: var(--text-primary);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    background-color: var(--navbar-bg) !important;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.navbar .nav-link,
+.navbar-brand {
+    color: var(--navbar-text) !important;
+}
+
+.navbar-toggler {
+    border-color: var(--border-color);
+}
+
+.navbar-toggler-icon {
+    filter: var(--navbar-toggler-filter);
+}
+
+/* ===== CARDS ===== */
+.card {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    box-shadow: 0 2px 4px var(--card-shadow);
+}
+
+.card-title {
+    color: var(--text-primary);
+}
+
+.card-text {
+    color: var(--text-secondary);
+}
+
+/* ===== FORMS ===== */
+.form-control, .form-select {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--input-border);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: var(--input-bg);
+    color: var(--text-primary);
+    border-color: var(--input-border);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+.form-label {
+    color: var(--text-primary);
+}
+
+/* ===== BUTTONS ===== */
+.btn-outline-secondary {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-outline-secondary:hover {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* ===== LINKS ===== */
+a {
+    color: var(--link-color);
+}
+
+a:hover {
+    color: var(--link-hover);
+}
+
+/* ===== TABLES ===== */
+.table {
+    color: var(--text-primary);
+    background-color: var(--card-bg);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: var(--bg-secondary);
+}
+
+.table thead {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.table-hover tbody tr:hover {
+    background-color: var(--bg-secondary);
+}
+
+/* ===== MODALS ===== */
+.modal-content {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.modal-header {
+    border-bottom-color: var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+.modal-footer {
+    border-top-color: var(--border-color);
+    background-color: var(--bg-secondary);
+}
+
+.modal-title {
+    color: var(--text-primary);
+}
+
+/* ===== DROPDOWNS ===== */
+.dropdown-menu {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+}
+
+.dropdown-item {
+    color: var(--text-primary);
+}
+
+.dropdown-item:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.dropdown-divider {
+    border-top-color: var(--border-color);
+}
+
+/* ===== LIST GROUPS ===== */
+.list-group-item {
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.list-group-item:hover {
+    background-color: var(--bg-secondary);
+}
+
+/* ===== ALERTS ===== */
+.alert {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+/* ===== BADGES ===== */
+.badge {
+    background-color: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border-top-color: var(--border-color);
+}
+
+.footer-title {
+    color: var(--text-primary);
+}
+
+.footer-text {
+    color: var(--text-secondary);
+}
+
+.footer-links a {
+    color: var(--text-secondary);
+}
+
+.footer-links a:hover {
+    color: var(--link-color);
+}
+
+.footer-copyright {
+    color: var(--text-secondary);
+}
+
+.footer-divider {
+    border-color: var(--border-color);
+}
+
+/* ===== BREADCRUMBS ===== */
+.breadcrumb {
+    background-color: var(--bg-secondary);
+}
+
+.breadcrumb-item {
+    color: var(--text-secondary);
+}
+
+.breadcrumb-item.active {
+    color: var(--text-primary);
+}
+
+/* ===== PAGINATION ===== */
+.pagination .page-link {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+/* ===== INPUT GROUPS ===== */
+.input-group-text {
+    background-color: var(--bg-secondary);
+    border-color: var(--input-border);
+    color: var(--text-primary);
+}
+
+/* ===== PROGRESS BARS ===== */
+.progress {
+    background-color: var(--bg-secondary);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--border-color);
+}
+
+/* ===== THEME TOGGLE BUTTON ===== */
+#theme-toggle {
+    padding: 0.5rem;
+    border: none;
+    background: transparent;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    color: var(--navbar-text);
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+#theme-toggle i {
+    transition: transform 0.3s ease;
+}
+
+/* ===== THEME SPECIFIC STYLES ===== */
+[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+[data-theme="light"] {
+    color-scheme: light;
+}
+
+/* ===== HR DIVIDERS ===== */
+hr {
+    border-color: var(--border-color);
+    opacity: 1;
+}
+
+/* ===== TEXT COLORS ===== */
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* ===== BORDERS ===== */
+.border {
+    border-color: var(--border-color) !important;
+}
+
+.border-top {
+    border-top-color: var(--border-color) !important;
+}
+
+.border-bottom {
+    border-bottom-color: var(--border-color) !important;
+}
+
+.border-start {
+    border-left-color: var(--border-color) !important;
+}
+
+.border-end {
+    border-right-color: var(--border-color) !important;
+}
+
+/* ===== SHADOWS ===== */
+.shadow-sm {
+    box-shadow: 0 1px 3px var(--card-shadow) !important;
+}
+
+.shadow {
+    box-shadow: 0 4px 6px var(--card-shadow) !important;
+}
+
+.shadow-lg {
+    box-shadow: 0 10px 25px var(--card-shadow) !important;
+}

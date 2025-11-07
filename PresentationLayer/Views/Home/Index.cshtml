@@ -1,8 +1,172 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+        <div class="col-lg-6 mb-4 mb-lg-0 fade-in">
+ <h1 class="display-3 fw-bold mb-4">
+            Welcome to <span class="text-gradient">Storec</span>
+     </h1>
+        <p class="lead text-secondary mb-4">
+             Your trusted online shopping destination for quality products at great prices.
+    </p>
+     <div class="d-flex gap-3 flex-wrap">
+    <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg">
+       <i class="bi bi-shop me-2"></i>Browse Products
+ </a>
+     @if (!User.Identity.IsAuthenticated)
+         {
+      <a asp-controller="Account" asp-action="Register" class="btn btn-outline-primary btn-lg">
+           <i class="bi bi-person-plus me-2"></i>Create Account
+        </a>
+    }
+        </div>
+            </div>
+          <div class="col-lg-6 fade-in">
+    <div class="hero-illustration">
+        <i class="bi bi-cart-check-fill display-1 text-primary"></i>
+      </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5 mt-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">Why Shop With <span class="text-gradient">Us</span>?</h2>
+<p class="text-secondary">We make online shopping easy and secure</p>
+        </div>
+        <div class="row g-4">
+  <div class="col-md-6 col-lg-3">
+        <div class="feature-card text-center h-100">
+              <div class="feature-icon-wrapper mb-3">
+      <i class="bi bi-truck fs-1 text-primary"></i>
+       </div>
+    <h5 class="fw-bold mb-2">Fast Delivery</h5>
+        <p class="text-secondary mb-0">Quick and reliable shipping on all orders.</p>
+      </div>
+          </div>
+       <div class="col-md-6 col-lg-3">
+  <div class="feature-card text-center h-100">
+  <div class="feature-icon-wrapper mb-3">
+     <i class="bi bi-shield-check fs-1 text-success"></i>
+   </div>
+              <h5 class="fw-bold mb-2">Secure Payments</h5>
+           <p class="text-secondary mb-0">Safe checkout with Stripe payment integration.</p>
+           </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card text-center h-100">
+<div class="feature-icon-wrapper mb-3">
+   <i class="bi bi-arrow-repeat fs-1 text-warning"></i>
+       </div>
+ <h5 class="fw-bold mb-2">Easy Returns</h5>
+ <p class="text-secondary mb-0">Hassle-free return policy for your peace of mind.</p>
+            </div>
+            </div>
+        <div class="col-md-6 col-lg-3">
+       <div class="feature-card text-center h-100">
+                    <div class="feature-icon-wrapper mb-3">
+              <i class="bi bi-headset fs-1 text-danger"></i>
+                </div>
+           <h5 class="fw-bold mb-2">Customer Support</h5>
+    <p class="text-secondary mb-0">Our team is here to assist you anytime.</p>
+           </div>
 </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5 mt-5">
+    <div class="container">
+        <div class="cta-card text-center">
+          <h2 class="text-white fw-bold mb-3">Start Shopping Today</h2>
+       <p class="text-white mb-4 fs-5">Discover great products and enjoy a seamless shopping experience</p>
+  <a asp-controller="Product" asp-action="Index" class="btn btn-light btn-lg">
+      <i class="bi bi-cart-plus me-2"></i>View All Products
+            </a>
+   </div>
+    </div>
+</section>
+
+<style>
+/* Hero Section */
+.hero-section {
+    padding: 5rem 0 3rem;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+}
+
+.hero-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  padding: 3rem;
+ background: white;
+    border-radius: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+}
+
+.hero-illustration i {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Features Section */
+.feature-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+  border: 2px solid transparent;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.15);
+    border-color: var(--primary-color);
+}
+
+.feature-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CTA Section */
+.cta-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 4rem 2rem;
+    border-radius: 2rem;
+    box-shadow: 0 20px 50px rgba(99, 102, 241, 0.3);
+}
+
+@@media (max-width: 768px) {
+  .hero-section {
+     padding: 3rem 0 2rem;
+    }
+
+    .hero-illustration {
+        padding: 2rem;
+    }
+}
+</style>

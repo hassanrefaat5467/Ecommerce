@@ -1,0 +1,372 @@
+@using BusinessLayer.DTOs
+@{
+    ViewData["Title"] = "Buyer Dashboard";
+    var userName = ViewBag.UserName as string ?? "Buyer";
+    var recentProducts = ViewBag.RecentProducts as List<ProductDto> ?? new List<ProductDto>();
+    var isAdmin = ViewBag.IsAdmin as bool? ?? false;
+}
+
+<div class="container mt-4">
+    <!-- Welcome Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white shadow">
+                <div class="card-body p-4">
+                    <h2 class="mb-2">
+                        <i class="bi bi-shop"></i> Buyer Dashboard
+                    </h2>
+                    <p class="mb-0">Welcome back, <strong>@userName</strong>!</p>
+                    <small>Manage your products and track your sales performance</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show auto-dismiss" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <strong>@TempData["SuccessMessage"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show auto-dismiss" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>@TempData["ErrorMessage"]</strong>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- My Products Statistics -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h4 class="mb-3"><i class="bi bi-person-badge"></i> My Products Performance</h4>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card stats-card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="stats-icon bg-primary mb-3">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">@ViewBag.MyTotalProducts</h3>
+                    <p class="text-muted mb-0">My Products</p>
+                    <small class="text-secondary">Products you created</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stats-card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="stats-icon bg-success mb-3">
+                        <i class="bi bi-currency-dollar"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">@ViewBag.MyProductRevenue.ToString("C")</h3>
+                    <p class="text-muted mb-0">My Revenue</p>
+                    <small class="text-secondary">From your products</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card stats-card border-0 shadow-sm h-100">
+                <div class="card-body text-center">
+                    <div class="stats-icon bg-info mb-3">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1">@ViewBag.MyProductOrders</h3>
+                    <p class="text-muted mb-0">Products Sold</p>
+                    <small class="text-secondary">Orders containing your products</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (isAdmin)
+    {
+        <!-- Platform Statistics (Admin View) -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h4 class="mb-3"><i class="bi bi-globe"></i> Platform Overview</h4>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card stats-card-secondary border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="stats-icon-sm bg-secondary mb-2">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">@ViewBag.TotalProducts</h5>
+                        <p class="text-muted mb-0 small">Total Platform Products</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stats-card-secondary border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="stats-icon-sm bg-secondary mb-2">
+                            <i class="bi bi-folder"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">@ViewBag.TotalCategories</h5>
+                        <p class="text-muted mb-0 small">Categories</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stats-card-secondary border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="stats-icon-sm bg-secondary mb-2">
+                            <i class="bi bi-bag-check"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">@ViewBag.TotalOrders</h5>
+                        <p class="text-muted mb-0 small">Total Orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card stats-card-secondary border-0 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="stats-icon-sm bg-secondary mb-2">
+                            <i class="bi bi-currency-dollar"></i>
+                        </div>
+                        <h5 class="fw-bold mb-1">@ViewBag.TotalRevenue.ToString("C")</h5>
+                        <p class="text-muted mb-0 small">Platform Revenue</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Quick Actions and Order Status -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-graph-up"></i> Order Status
+                    </h5>
+                    <div class="row mt-3">
+                        <div class="col-6">
+                            <div class="text-center p-3 bg-light rounded">
+                                <h4 class="text-success mb-1">@ViewBag.CompletedOrders</h4>
+                                <small class="text-muted">Completed</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center p-3 bg-light rounded">
+                                <h4 class="text-warning mb-1">@ViewBag.PendingOrders</h4>
+                                <small class="text-muted">Pending</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-lightning-charge"></i> Quick Actions
+                    </h5>
+                    <div class="d-grid gap-2 mt-3">
+                        <a asp-controller="Product" asp-action="Create" class="btn btn-primary">
+                            <i class="bi bi-plus-circle"></i> Add New Product
+                        </a>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary">
+                            <i class="bi bi-pencil-square"></i> Manage All Products
+                        </a>
+                        @if (isAdmin)
+                        {
+                            <a asp-controller="Category" asp-action="Index" class="btn btn-outline-success">
+                                <i class="bi bi-folder-plus"></i> Manage Categories
+                            </a>
+                            <a asp-controller="Order" asp-action="Index" class="btn btn-outline-info">
+                                <i class="bi bi-receipt"></i> View All Orders
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Recent Products -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="bi bi-clock-history"></i> My Recent Products
+                        </h5>
+                        <a asp-controller="Product" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                            View All <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (recentProducts.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Product Name</th>
+                                        <th>Category</th>
+                                        <th>Price</th>
+                                        <th>Created</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var product in recentProducts)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <img src="@(product.Photo ?? "/images/placeholder.png")" 
+                                                     alt="@product.Name" 
+                                                     class="rounded"
+                                                     style="width: 50px; height: 50px; object-fit: cover;">
+                                            </td>
+                                            <td><strong>@product.Name</strong></td>
+                                            <td>
+                                                <span class="badge bg-secondary">@product.CategoryName</span>
+                                            </td>
+                                            <td class="text-success fw-bold">@product.Price.ToString("C")</td>
+                                            <td>
+                                                <small class="text-muted">@product.CreatedDate.ToString("MMM dd, yyyy")</small>
+                                            </td>
+                                            <td>
+                                                <a asp-controller="Product" asp-action="Edit" asp-route-id="@product.Id" 
+                                                   class="btn btn-sm btn-warning">
+                                                    <i class="bi bi-pencil"></i> Edit
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="text-center py-4">
+                            <i class="bi bi-inbox display-4 text-muted"></i>
+                            <p class="text-muted mt-3">No products yet. Start by adding your first product!</p>
+                            <a asp-controller="Product" asp-action="Create" class="btn btn-primary mt-2">
+                                <i class="bi bi-plus-circle"></i> Add Your First Product
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips Card -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-info shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-info">
+                        <i class="bi bi-lightbulb"></i> Buyer Tips
+                    </h5>
+                    <ul class="mb-0">
+                        <li>?? <strong>Product Ownership:</strong> You can only edit or delete products you created</li>
+                        <li>?? Keep your product inventory updated regularly</li>
+                        <li>?? Use high-quality images for better sales</li>
+                        <li>?? Set competitive prices to attract customers</li>
+                        <li>?? Track your product revenue in the "My Revenue" section</li>
+                        <li>??? Organize products into proper categories for better visibility</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-dismiss alerts after 5 seconds
+            const alerts = document.querySelectorAll('.auto-dismiss');
+            alerts.forEach(function(alert) {
+                setTimeout(function() {
+                    const bsAlert = new bootstrap.Alert(alert);
+                    bsAlert.close();
+                }, 5000);
+            });
+        });
+    </script>
+}
+
+<style>
+    .bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .stats-card {
+        transition: all 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px rgba(0,0,0,0.15) !important;
+        border-left-color: var(--bs-primary);
+    }
+
+    .stats-card-secondary {
+        transition: all 0.3s ease;
+    }
+
+    .stats-card-secondary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1) !important;
+    }
+
+    .stats-icon {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 1.8rem;
+        color: white;
+    }
+
+    .stats-icon-sm {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 1.2rem;
+        color: white;
+    }
+
+    .card-header {
+        border-bottom: 2px solid var(--bs-border-color);
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: rgba(99, 102, 241, 0.05);
+    }
+</style>
