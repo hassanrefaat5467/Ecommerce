@@ -73,6 +73,8 @@ namespace PresentationLayer
             });
 
             builder.Services.AddControllersWithViews();
+            builder.Configuration.AddUserSecrets<Program>();
+            var stripeSecretKey = builder.Configuration["Stripe:SecretKey"];
 
             // Add session service 
             builder.Services.AddDistributedMemoryCache();
